@@ -23,14 +23,16 @@ requirements:
   run:
     - python >={{ python_min }}
     - cryptography >=41
-    - fido2 >=1.1.2,<3
+    - fido2 >=2,<3
     - requests >=2.16,<3
     - semver >=3,<4
     - tlv8 >=0.10,<0.11
     - crcmod >=1.7,<2
-    - hidapi >=0.14,<0.15
+    - hidapi >=0.14,<0.16
     - protobuf >=5.26,<7
     - pyserial >=3.5,<4
+  run_constrained:
+    - pyscard >=2,<3
 
 test:
   imports:
@@ -52,3 +54,4 @@ about:
 extra:
   recipe-maintainers:
     - FelixMoelder
+    - dbast
