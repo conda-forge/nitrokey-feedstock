@@ -188,4 +188,5 @@ Feedstock Maintainers
 =====================
 
 * [@FelixMoelder](https://github.com/FelixMoelder/)
+* [@dbast](https://github.com/dbast/)
 
