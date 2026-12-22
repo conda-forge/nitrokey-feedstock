@@ -1,27 +1,28 @@
-{% set name = "nitrokey" %}
-{% set version = "0.5.2" %}
+schema_version: 1
+
+context:
+  version: "0.5.2"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: nitrokey
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/nitrokey-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/n/nitrokey/nitrokey-${{ version }}.tar.gz
   sha256: 73fd50d150bbb0ffa6d9a368776d363c0575d09b8a7e958679d6ba9df348076f
 
 build:
+  number: 1
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python {{ python_min }}
-    - poetry-core
+    - python ${{ python_min }}.*
     - pip
-    - setuptools
+    - poetry-core >=2,<3
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }},<4
     - cryptography >=41
     - fido2 >=2,<3
     - requests >=2.16,<3
@@ -31,20 +32,20 @@ requirements:
     - hidapi >=0.14,<0.16
     - protobuf >=5.26,<7
     - pyserial >=3.5,<4
-  run_constrained:
+  run_constraints:
     - pyscard >=2,<3
 
-test:
-  imports:
-    - nitrokey
-  commands:
-    - pip check
-  requires:
-    - python {{ python_min }}
-    - pip
+tests:
+  - python:
+      imports:
+        - nitrokey
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
-  home: https://github.com/Nitrokey/nitrokey-sdk-py
+  homepage: https://github.com/Nitrokey/nitrokey-sdk-py
   summary: Nitrokey Python SDK
   license: Apache-2.0 AND MIT
   license_file:
